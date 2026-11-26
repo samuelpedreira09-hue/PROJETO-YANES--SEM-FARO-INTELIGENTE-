@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onda Verde IoT · Painel</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://unpkg.com/mqtt@5.14.1/dist/mqtt.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="painel">
+    <header class="cabecalho">
+      <div>
+        <p class="sobretitulo">SENAI · Maquete didática</p>
+        <h1>Onda Verde <span>IoT</span></h1>
+        <p class="descricao">Dois cruzamentos, uma avenida e decisões locais em tempo real.</p>
+      </div>
+      <div class="conexoes" aria-live="polite">
+        <p id="broker" class="conexao"><span class="ponto"></span>Navegador conectando ao broker</p>
+        <p id="esp32" class="conexao"><span class="ponto"></span>Aguardando ESP32</p>
+      </div>
+    </header>
+
+    <section class="via" aria-label="Semáforos da avenida">
+      <div class="linha-via" aria-hidden="true"><span>ENTRADA</span><span class="seta">→</span><span>SAÍDA</span></div>
+      <div class="semaforos">
+        <article class="semaforo" aria-labelledby="titulo-a">
+          <div class="identificacao"><span class="etiqueta">01</span><h2 id="titulo-a">A · Entrada</h2></div>
+          <div class="corpo-sinal" id="sinal-a" aria-label="Sinal A: aguardando dados">
+            <span class="lampada vermelha" data-cor="0"></span>
+            <span class="lampada amarela" data-cor="1"></span>
+            <span class="lampada verde" data-cor="2"></span>
+          </div>
+          <p class="nome-cor" id="cor-a">Aguardando dados</p>
+        </article>
+
+        <div class="trajeto" aria-hidden="true"><span>Fluxo dos veículos</span><b>→</b></div>
+
+        <article class="semaforo" aria-labelledby="titulo-b">
+          <div class="identificacao"><span class="etiqueta">02</span><h2 id="titulo-b">B · Saída</h2></div>
+          <div class="corpo-sinal" id="sinal-b" aria-label="Sinal B: aguardando dados">
+            <span class="lampada vermelha" data-cor="0"></span>
+            <span class="lampada amarela" data-cor="1"></span>
+            <span class="lampada verde" data-cor="2"></span>
+          </div>
+          <p class="nome-cor" id="cor-b">Aguardando dados</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="rodape" aria-label="Estado e comandos">
+      <div class="metricas">
+        <div class="metrica"><span>Modo atual</span><strong id="modo">Aguardando dados</strong></div>
+        <div class="metrica"><span>Passagens · últimos 10 s</span><strong id="carros">—</strong></div>
+      </div>
+      <div class="comandos">
+        <button id="onda" type="button" disabled>Acionar onda verde</button>
+        <button id="auto" type="button" class="secundario" disabled>Voltar ao automático</button>
+        <p id="mensagem" role="status" aria-live="polite">Os comandos ficam disponíveis quando o ESP32 enviar dados recentes.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+:root { color-scheme: dark; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0e1718; color: #f1f5f0; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 300px; }
+.painel { max-width: 1260px; margin: auto; padding: 2.5rem clamp(1rem, 4vw, 3.5rem) 3rem; }
+.cabecalho { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 2.25rem; }
+.sobretitulo { color: #a9ccac; text-transform: uppercase; letter-spacing: .16em; font-weight: 700; font-size: .85rem; margin: 0 0 .5rem; }
+h1 { font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: 1.05; letter-spacing: -.055em; margin: 0; }
+h1 span { color: #85df91; }
+.descricao { color: #b9c9c5; font-size: 1.1rem; margin: .9rem 0 0; }
+.conexoes { display: grid; gap: .5rem; min-width: 275px; }
+.conexao { margin: 0; padding: .65rem .8rem; background: #1b2928; border: 1px solid #314641; border-radius: .5rem; color: #d6e2dc; font-size: .92rem; }
+.ponto { display: inline-block; width: .55rem; height: .55rem; margin-right: .6rem; border-radius: 50%; background: #f6b85d; vertical-align: .06rem; }
+.conexao.ok .ponto { background: #75db86; }
+.conexao.erro .ponto { background: #f28278; }
+.via { background: #152122; border: 1px solid #304440; border-radius: 1rem; padding: 1.3rem clamp(1rem, 3vw, 2.5rem) 2rem; }
+.linha-via { display: flex; justify-content: space-between; align-items: center; color: #8ca9a1; font-size: .78rem; letter-spacing: .16em; font-weight: 700; }
+.linha-via .seta { flex: 1; text-align: center; font-size: 1.8rem; color: #79c987; letter-spacing: 0; }
+.semaforos { display: flex; align-items: center; justify-content: space-around; gap: 1rem; }
+.semaforo { display: grid; justify-items: center; gap: .75rem; min-width: 190px; }
+.identificacao { display: flex; align-items: center; gap: .65rem; }
+.etiqueta { color: #91b6a4; font-size: .8rem; border: 1px solid #436251; border-radius: .25rem; padding: .2rem .35rem; }
+h2 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.55rem); }
+.corpo-sinal { display: grid; gap: .75rem; background: #090f11; border: 5px solid #35413e; border-radius: 1.25rem; padding: 1rem; box-shadow: 0 .6rem 0 #0a1112; }
+.lampada { display: block; width: clamp(3.6rem, 6vw, 5rem); aspect-ratio: 1; border-radius: 50%; border: 3px solid #35403b; background: #26312d; }
+.lampada.vermelha.acesa { background: #ff5f55; box-shadow: 0 0 1.35rem #ff5f5599, inset 0 -.45rem .7rem #a52d2c; }
+.lampada.amarela.acesa { background: #ffd064; box-shadow: 0 0 1.35rem #ffd06499, inset 0 -.45rem .7rem #a56c20; }
+.lampada.verde.acesa { background: #5ee479; box-shadow: 0 0 1.35rem #5ee47999, inset 0 -.45rem .7rem #278343; }
+.nome-cor { color: #d0ded6; margin: .4rem 0 0; font-size: 1.1rem; font-weight: 650; }
+.trajeto { color: #86b48e; text-align: center; white-space: nowrap; text-transform: uppercase; letter-spacing: .12em; font-size: .73rem; }
+.trajeto b { display: block; font-size: clamp(2rem, 5vw, 4.5rem); font-weight: 400; letter-spacing: 0; }
+.rodape { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+.metricas, .comandos { background: #1b2928; border: 1px solid #314641; border-radius: .85rem; padding: 1.4rem; }
+.metricas { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.metrica { display: grid; align-content: center; gap: .5rem; }
+.metrica span { color: #a8bfb6; font-size: .9rem; }
+.metrica strong { font-size: clamp(1.45rem, 2.5vw, 2.1rem); overflow-wrap: anywhere; }
+.comandos { display: flex; flex-wrap: wrap; align-content: center; gap: .7rem; }
+button { font: inherit; font-weight: 700; color: #092114; background: #84db91; border: 1px solid #84db91; border-radius: .4rem; padding: .8rem 1rem; cursor: pointer; }
+button.secundario { background: transparent; color: #e4f3e6; border-color: #759b82; }
+button:hover:not(:disabled) { filter: brightness(1.1); }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+#mensagem { flex-basis: 100%; color: #b9c9c5; margin: .25rem 0 0; font-size: .9rem; }
+@media (max-width: 760px) { .cabecalho, .rodape { display: grid; grid-template-columns: 1fr; } .conexoes { min-width: 0; } .painel { padding-top: 1.5rem; } }
+@media (max-width: 480px) { .semaforos { gap: .3rem; } .semaforo { min-width: 0; } .trajeto span { display: none; } .trajeto b { font-size: 1.6rem; } .via { padding-inline: .6rem; } .metricas { gap: .5rem; } .metricas, .comandos { padding: 1rem; } h2 { font-size: 1rem; } }
